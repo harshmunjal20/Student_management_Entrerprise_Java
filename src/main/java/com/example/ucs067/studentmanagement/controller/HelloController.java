@@ -44,7 +44,6 @@ public class HelloController {
     public String hello() {
         return "Hello, Spring Boot!";
     }
-//    }curl.exe -X POST http://localhost:8081/students -H "Content-Type: application/json" -d '{\"id\":3,\"name\":\"Amit\",\"email\":\"amit@example.com\"}'
     // GET students sorted by name
     @GetMapping("/students/sort/name")
     public List<Student> getStudentsSortedByName() {
@@ -54,11 +53,7 @@ public class HelloController {
 
     @GetMapping("/student")
     public Student getStudent() {
-        return new Student(
-                1,
-                "Rahul",
-                "rahul@example.com"
-        );
+        return new Student("Rahul", "rahul@example.com");
     }
 
     // GET all students
@@ -145,5 +140,3 @@ public class HelloController {
                 .orElse(ResponseEntity.notFound().build());
     }
 }
-
-

@@ -1,9 +1,5 @@
 package com.example.ucs067.studentmanagement;
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
-import jakarta.persistence.CascadeType;
-import jakarta.persistence.OneToMany;
+import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 import com.fasterxml.jackson.annotation.JsonManagedReference;
@@ -15,10 +11,11 @@ import jakarta.validation.constraints.Positive;
 @Table(name = "students")
 public class Student {
     @Id
-    @Positive(message = "Student ID must be a positive number")
+//    @Positive(message = "Student ID must be a positive number")
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 
-    @NotBlank(message = "Student name is required")
+//    @NotBlank(message = "Student name is required")
     private String name;
 
     @OneToMany(mappedBy = "student", cascade = CascadeType.ALL, orphanRemoval = true)
@@ -26,11 +23,16 @@ public class Student {
     private List<Course> courses = new ArrayList<>();
 
     @NotBlank(message = "Student email is required")
-    @Email(message = "Please provide a valid email address")
+//    @Email(message = "Please provide a valid email address")
     private String email;
 
     // Default constructor
     public Student() {
+    }
+
+    public Student(String name, String email) {
+        this.name = name;
+        this.email = email;
     }
 
     // Parameterized constructor
@@ -40,7 +42,7 @@ public class Student {
         this.email = email;
     }
 
-    public int getId() {
+    public Integer getId() {
         return id;
     }
 
