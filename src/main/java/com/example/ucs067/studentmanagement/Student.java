@@ -17,7 +17,6 @@ public class Student {
 
 //    @NotBlank(message = "Student name is required")
     private String name;
-
     @OneToMany(mappedBy = "student", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonManagedReference
     private List<Course> courses = new ArrayList<>();
